@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta Sur Bike Lab · Taller MTB</title>
+  <meta name="description" content="Taller de mantención y reparación de bicicletas de montaña. Proyecto de portafolio con negocio ficticio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== CABECERA ========== -->
+  <header class="header">
+    <nav class="nav contenedor">
+      <a href="#inicio" class="logo">🚵 Ruta Sur <span>Bike Lab</span></a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <ul class="menu">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#proceso">Cómo funciona</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="#reserva" class="btn btn-chico">Reservar hora</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="hero">
+      <div class="contenedor hero-grid">
+        <div>
+          <p class="etiqueta">Taller especializado en MTB · Concepción</p>
+          <h1>Tu bici lista para el próximo <span>sendero</span>.</h1>
+          <p class="hero-texto">
+            Mantención, reparación y ajuste de suspensiones para bicicletas de montaña.
+            Diagnóstico gratis y entrega en 48 horas.
+          </p>
+          <div class="hero-botones">
+            <a href="#reserva" class="btn">Reservar hora</a>
+            <a href="#planes" class="btn btn-borde">Ver precios</a>
+          </div>
+          <ul class="hero-datos">
+            <li><strong>48 h</strong><span>entrega</span></li>
+            <li><strong>Gratis</strong><span>diagnóstico</span></li>
+            <li><strong>30 días</strong><span>garantía</span></li>
+          </ul>
+        </div>
+        <!-- Ilustración hecha con SVG (sin imágenes externas) -->
+        <svg class="hero-ilustracion" viewBox="0 0 400 300" aria-hidden="true">
+          <path d="M0 250 L90 150 L150 200 L240 90 L330 180 L400 130 L400 300 L0 300 Z" fill="var(--verde-claro)"/>
+          <path d="M0 270 L120 200 L210 240 L300 170 L400 220 L400 300 L0 300 Z" fill="var(--verde)"/>
+          <g stroke="var(--tinta)" stroke-width="6" fill="none" stroke-linecap="round">
+            <circle cx="130" cy="215" r="38"/>
+            <circle cx="270" cy="215" r="38"/>
+            <path d="M130 215 L180 150 L250 150 L270 215 M180 150 L205 215 L250 150 M175 135 L195 135 M250 150 L245 125 L265 120"/>
+          </g>
+          <circle cx="330" cy="60" r="28" fill="var(--naranjo)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="seccion contenedor">
+      <h2>Servicios</h2>
+      <p class="subtitulo">Todo lo que tu bicicleta necesita, en un solo lugar.</p>
+      <div class="grid-servicios">
+        <article class="servicio">
+          <span class="icono">🔧</span>
+          <h3>Mantención general</h3>
+          <p>Limpieza, lubricación, ajuste de cambios y frenos, revisión de pernos.</p>
+        </article>
+        <article class="servicio">
+          <span class="icono">🛞</span>
+          <h3>Tubeless y ruedas</h3>
+          <p>Conversión a tubeless, centrado de ruedas y cambio de rayos.</p>
+        </article>
+        <article class="servicio">
+          <span class="icono">🌀</span>
+          <h3>Suspensiones</h3>
+          <p>Servicio de horquilla y amortiguador: sellos, aceite y ajuste de presión.</p>
+        </article>
+        <article class="servicio">
+          <span class="icono">🛑</span>
+          <h3>Frenos hidráulicos</h3>
+          <p>Purga, cambio de pastillas y rectificado de discos.</p>
+        </article>
+        <article class="servicio">
+          <span class="icono">⚙️</span>
+          <h3>Transmisión</h3>
+          <p>Cambio de cadena, cassette y platos. Ajuste fino de desviadores.</p>
+        </article>
+        <article class="servicio">
+          <span class="icono">📏</span>
+          <h3>Bike fit básico</h3>
+          <p>Ajuste de altura de sillín, manubrio y calas según tu postura.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== PLANES / PRECIOS ========== -->
+    <section id="planes" class="seccion fondo-suave">
+      <div class="contenedor">
+        <h2>Planes de mantención</h2>
+        <p class="subtitulo">Precios referenciales en pesos chilenos.</p>
+        <div class="grid-planes">
+          <article class="plan">
+            <h3>Básica</h3>
+            <p class="precio">$19.990</p>
+            <ul>
+              <li>Limpieza y lubricación</li>
+              <li>Ajuste de cambios</li>
+              <li>Ajuste de frenos</li>
+            </ul>
+            <a href="#reserva" class="btn btn-borde" data-plan="Básica">Elegir</a>
+          </article>
+          <article class="plan destacado">
+            <span class="cinta">Más elegido</span>
+            <h3>Completa</h3>
+            <p class="precio">$39.990</p>
+            <ul>
+              <li>Todo lo de Básica</li>
+              <li>Desarme y engrase de rodamientos</li>
+              <li>Centrado de ruedas</li>
+              <li>Purga de frenos</li>
+            </ul>
+            <a href="#reserva" class="btn" data-plan="Completa">Elegir</a>
+          </article>
+          <article class="plan">
+            <h3>Pro Enduro</h3>
+            <p class="precio">$79.990</p>
+            <ul>
+              <li>Todo lo de Completa</li>
+              <li>Servicio de suspensiones</li>
+              <li>Revisión de tubeless</li>
+              <li>Bike fit básico</li>
+            </ul>
+            <a href="#reserva" class="btn btn-borde" data-plan="Pro Enduro">Elegir</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CÓMO FUNCIONA ========== -->
+    <section id="proceso" class="seccion contenedor">
+      <h2>Cómo funciona</h2>
+      <ol class="pasos">
+        <li><strong>Reserva</strong> tu hora con el formulario.</li>
+        <li><strong>Trae tu bici</strong> y hacemos un diagnóstico gratis.</li>
+        <li><strong>Te enviamos</strong> el presupuesto antes de empezar.</li>
+        <li><strong>Retírala</strong> lista en 48 horas, con 30 días de garantía.</li>
+      </ol>
+    </section>
+
+    <!-- ========== PREGUNTAS FRECUENTES ========== -->
+    <section id="faq" class="seccion fondo-suave">
+      <div class="contenedor contenedor-angosto">
+        <h2>Preguntas frecuentes</h2>
+        <!-- <details> crea acordeones sin necesidad de JavaScript -->
+        <details>
+          <summary>¿Cada cuánto debo hacer mantención?</summary>
+          <p>Recomendamos una mantención básica cada 3 meses y una completa una vez al año, según cuánto uses la bici.</p>
+        </details>
+        <details>
+          <summary>¿Trabajan con bicicletas eléctricas?</summary>
+          <p>Sí, en la parte mecánica (frenos, transmisión y suspensiones). El motor y la batería se derivan al servicio técnico de la marca.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si encuentran un problema extra?</summary>
+          <p>Te avisamos con el presupuesto antes de hacer cualquier trabajo adicional. Nada se cobra sin tu aprobación.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========== FORMULARIO DE RESERVA ========== -->
+    <section id="reserva" class="seccion contenedor contenedor-angosto">
+      <h2>Reserva tu hora</h2>
+      <p class="subtitulo">Te confirmamos por correo en menos de 24 horas.</p>
+
+      <form id="form-reserva" class="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2">
+          <small class="error"></small>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required>
+          <small class="error"></small>
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan" required>
+              <option value="">Elige un plan</option>
+              <option>Básica</option>
+              <option>Completa</option>
+              <option>Pro Enduro</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+            <small class="error"></small>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="detalle">Cuéntanos qué le pasa a tu bici (opcional)</label>
+          <textarea id="detalle" name="detalle" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-ancho">Enviar reserva</button>
+        <p class="mensaje-exito" role="status" hidden></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Ruta Sur Bike Lab es un <strong>negocio ficticio</strong> creado como proyecto de portafolio por
+      <a href="https://sebastianmelianx-2323.github.io">Sebastián Melián</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
