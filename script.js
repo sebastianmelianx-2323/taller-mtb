@@ -60,6 +60,10 @@ const parametroApi = new URLSearchParams(location.search).get("api");
 const esLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 const API_URL = ((esLocal && parametroApi) || form.dataset.api || "").replace(/\/$/, "");
 
+// El plan gratuito de Render "duerme" el servidor tras 15 minutos sin uso y tarda
+// cerca de un minuto en despertar. Se le avisa apenas alguien abre la página.
+if (API_URL) fetch(`${API_URL}/health`).catch(() => {});
+
 const CODIGOS_PLAN = { "Básica": "basica", "Completa": "completa", "Pro Enduro": "pro-enduro" };
 const mensajeError = form.querySelector(".mensaje-error");
 const textoCupos = form.querySelector(".cupos");
@@ -133,6 +137,10 @@ form.addEventListener("submit", async (evento) => {
 
   botonEnviar.disabled = true;
   botonEnviar.textContent = "Enviando…";
+  // Si tarda, probablemente el servidor gratuito está despertando
+  const avisoLento = setTimeout(() => {
+    botonEnviar.textContent = "Despertando el servidor… (puede tardar hasta 1 minuto)";
+  }, 4000);
   try {
     const reserva = await enviarAApi(datos);
     mensajeExito.textContent =
@@ -148,6 +156,7 @@ form.addEventListener("submit", async (evento) => {
         : error.message;
     mensajeError.hidden = false;
   } finally {
+    clearTimeout(avisoLento);
     botonEnviar.disabled = false;
     botonEnviar.textContent = "Enviar reserva";
   }
