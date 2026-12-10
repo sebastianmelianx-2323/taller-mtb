@@ -53,8 +53,62 @@ form.querySelectorAll("[required]").forEach((campo) => {
   });
 });
 
-form.addEventListener("submit", (evento) => {
+// ===== 5. Conexión con la API de reservas (proyecto reservas-api) =====
+// La URL se define en el atributo data-api del formulario. Si está vacío, el sitio
+// funciona en modo demostración. En local también se puede probar con ?api=http://localhost:8000
+const parametroApi = new URLSearchParams(location.search).get("api");
+const esLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+const API_URL = ((esLocal && parametroApi) || form.dataset.api || "").replace(/\/$/, "");
+
+const CODIGOS_PLAN = { "Básica": "basica", "Completa": "completa", "Pro Enduro": "pro-enduro" };
+const mensajeError = form.querySelector(".mensaje-error");
+const textoCupos = form.querySelector(".cupos");
+const botonEnviar = form.querySelector('button[type="submit"]');
+
+// Muestra los cupos libres del día elegido
+inputFecha.addEventListener("change", async () => {
+  textoCupos.textContent = "";
+  textoCupos.classList.remove("sin-cupos");
+  if (!API_URL || !inputFecha.value) return;
+  try {
+    const resp = await fetch(`${API_URL}/api/disponibilidad?desde=${inputFecha.value}&dias=1`);
+    const [dia] = await resp.json();
+    if (!dia.abierto) textoCupos.textContent = "Ese día el taller está cerrado.";
+    else if (dia.cupos_libres === 0) textoCupos.textContent = "No quedan cupos ese día.";
+    else textoCupos.textContent = `Quedan ${dia.cupos_libres} cupo(s) ese día.`;
+    textoCupos.classList.toggle("sin-cupos", !dia.abierto || dia.cupos_libres === 0);
+  } catch {
+    // Si la API no responde, simplemente no se muestran los cupos
+  }
+});
+
+async function enviarAApi(datos) {
+  const resp = await fetch(`${API_URL}/api/reservas`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      nombre: datos.get("nombre"),
+      correo: datos.get("correo"),
+      plan: CODIGOS_PLAN[datos.get("plan")],
+      fecha: datos.get("fecha"),
+      detalle: datos.get("detalle") || null,
+    }),
+  });
+  const cuerpo = await resp.json();
+  if (!resp.ok) {
+    // FastAPI devuelve un texto (reglas de negocio) o una lista (validación de campos)
+    const detalle = Array.isArray(cuerpo.detail) ? "Revisa los datos del formulario." : cuerpo.detail;
+    throw new Error(detalle || "No pudimos registrar la reserva.");
+  }
+  return cuerpo;
+}
+
+const fechaLegible = (iso) => new Date(iso + "T12:00").toLocaleDateString("es-CL");
+
+form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
+  mensajeExito.hidden = true;
+  mensajeError.hidden = true;
 
   const campos = [...form.querySelectorAll("[required]")];
   const todoBien = campos.map(mostrarError).every(Boolean);
@@ -64,12 +118,37 @@ form.addEventListener("submit", (evento) => {
     return;
   }
 
-  // Es un sitio de demostración: no se envía nada a ningún servidor.
   const datos = new FormData(form);
-  mensajeExito.textContent =
-    `¡Gracias, ${datos.get("nombre")}! Reservamos el plan ${datos.get("plan")} ` +
-    `para el ${new Date(datos.get("fecha") + "T12:00").toLocaleDateString("es-CL")}. ` +
-    `(Sitio de demostración: no se envió ningún dato.)`;
-  mensajeExito.hidden = false;
-  form.reset();
+
+  if (!API_URL) {
+    // Modo demostración: no se envía nada a ningún servidor.
+    mensajeExito.textContent =
+      `¡Gracias, ${datos.get("nombre")}! Reservamos el plan ${datos.get("plan")} ` +
+      `para el ${fechaLegible(datos.get("fecha"))}. ` +
+      `(Sitio de demostración: no se envió ningún dato.)`;
+    mensajeExito.hidden = false;
+    form.reset();
+    return;
+  }
+
+  botonEnviar.disabled = true;
+  botonEnviar.textContent = "Enviando…";
+  try {
+    const reserva = await enviarAApi(datos);
+    mensajeExito.textContent =
+      `¡Listo, ${reserva.nombre}! Tu reserva ${reserva.codigo} (plan ${reserva.plan}) ` +
+      `para el ${fechaLegible(reserva.fecha)} quedó registrada. Guarda el código para consultar su estado.`;
+    mensajeExito.hidden = false;
+    form.reset();
+    textoCupos.textContent = "";
+  } catch (error) {
+    mensajeError.textContent =
+      error instanceof TypeError
+        ? "No pudimos conectar con el servidor. Inténtalo de nuevo en unos minutos."
+        : error.message;
+    mensajeError.hidden = false;
+  } finally {
+    botonEnviar.disabled = false;
+    botonEnviar.textContent = "Enviar reserva";
+  }
 });

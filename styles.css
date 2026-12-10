@@ -101,6 +101,9 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--verde-claro); border-color: var(--verde); }
 .campo.invalido input, .campo.invalido select { border-color: #c0392b; }
 .error { color: #c0392b; min-height: 1em; }
+.cupos { color: var(--verde); font-weight: 600; min-height: 1em; }
+.cupos.sin-cupos { color: #c0392b; }
+.mensaje-error { background: #fbe4e1; color: #a5281b; border-radius: 10px; padding: 14px; font-weight: 600; }
 .mensaje-exito { background: #e3f0df; color: var(--verde); border-radius: 10px; padding: 14px; font-weight: 600; }
 
 /* Footer */

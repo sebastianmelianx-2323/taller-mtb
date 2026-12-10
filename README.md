@@ -11,18 +11,21 @@ Landing page para un taller de bicicletas de montaña (**negocio ficticio**), pe
 - Preguntas frecuentes con `<details>` (acordeón sin JavaScript)
 - **Formulario de reserva con validación propia**: mensajes en español, fecha mínima automática y preselección del plan desde las tarjetas de precios
 - Diseño **responsive** con menú móvil
+- **Conexión opcional con un backend real**: [reservas-api](https://github.com/sebastianmelianx-2323/reservas-api) (FastAPI + PostgreSQL). Con la API activa, el formulario muestra los cupos libres del día, registra la reserva y entrega un código de seguimiento. Sin API, funciona en modo demostración
 
 ## Tecnologías
 
-HTML5 semántico · CSS3 (Grid, Flexbox, variables, contadores) · JavaScript (Constraint Validation API, `FormData`)
+HTML5 semántico · CSS3 (Grid, Flexbox, variables, contadores) · JavaScript (Constraint Validation API, `FormData`, `fetch`)
 
 ## Ejecutar en local
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 5500
 ```
 
-Abrir http://localhost:8000
+Abrir http://localhost:5500 (modo demostración).
+
+Para usarla con el backend, levanta [reservas-api](https://github.com/sebastianmelianx-2323/reservas-api) en el puerto 8000 y abre http://localhost:5500/?api=http://localhost:8000. En producción, la URL de la API se define en el atributo `data-api` del formulario.
 
 ---
 Proyecto de portafolio de [Sebastián Melián](https://sebastianmelianx-2323.github.io).

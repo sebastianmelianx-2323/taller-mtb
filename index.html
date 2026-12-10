@@ -180,7 +180,8 @@
       <h2>Reserva tu hora</h2>
       <p class="subtitulo">Te confirmamos por correo en menos de 24 horas.</p>
 
-      <form id="form-reserva" class="formulario" novalidate>
+      <!-- data-api: URL de la API de reservas (proyecto reservas-api). Vacío = modo demostración -->
+      <form id="form-reserva" class="formulario" novalidate data-api="">
         <div class="campo">
           <label for="nombre">Nombre</label>
           <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2">
@@ -205,6 +206,7 @@
           <div class="campo">
             <label for="fecha">Fecha</label>
             <input id="fecha" name="fecha" type="date" required>
+            <small class="cupos" aria-live="polite"></small>
             <small class="error"></small>
           </div>
         </div>
@@ -214,6 +216,7 @@
         </div>
         <button type="submit" class="btn btn-ancho">Enviar reserva</button>
         <p class="mensaje-exito" role="status" hidden></p>
+        <p class="mensaje-error" role="alert" hidden></p>
       </form>
     </section>
 
