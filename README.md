@@ -11,7 +11,7 @@ Landing page para un taller de bicicletas de montaña (**negocio ficticio**), pe
 - Preguntas frecuentes con `<details>` (acordeón sin JavaScript)
 - **Formulario de reserva con validación propia**: mensajes en español, fecha mínima automática y preselección del plan desde las tarjetas de precios
 - Diseño **responsive** con menú móvil
-- **Conexión opcional con un backend real**: [reservas-api](https://github.com/sebastianmelianx-2323/reservas-api) (FastAPI + PostgreSQL). Con la API activa, el formulario muestra los cupos libres del día, registra la reserva y entrega un código de seguimiento. Sin API, funciona en modo demostración
+- **Conectada a un backend real**: [reservas-api](https://github.com/sebastianmelianx-2323/reservas-api) (FastAPI + PostgreSQL, publicada en Render). El formulario muestra los cupos libres del día, registra la reserva y entrega un código de seguimiento. Si `data-api` está vacío, funciona en modo demostración
 
 ## Tecnologías
 
